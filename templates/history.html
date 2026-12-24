@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}History | AI Resume Analyzer{% endblock %}
+
+{% block content %}
+
+<div class="history-container">
+
+    <h2>Your Resume Analysis History</h2>
+
+    <p class="sub-text">
+        View your previously analyzed resumes and recommendations.
+    </p>
+
+    {% if reports %}
+        {% for r in reports %}
+
+        <div class="card">
+
+            <h3>Report #{{ r.id }}</h3>
+
+            <h3>Resume Preview</h3>
+            <p>{{ r.resume_text[:150] }}...</p>
+
+            <hr>
+
+            <!-- YOUR SKILLS -->
+            <h3>✅ Your Skills</h3>
+            <ul>
+                {% for s in r.result.get("skills", []) %}
+                    <li>{{ s }}</li>
+                {% else %}
+                    <li>No skills identified</li>
+                {% endfor %}
+            </ul>
+
+            <!-- MISSING SKILLS -->
+            <h3>Missing Skills</h3>
+            <ul>
+                {% for s in r.result.get("missing_skills", []) %}
+                    <li>{{ s }}</li>
+                {% else %}
+                    <li>No missing skills identified</li>
+                {% endfor %}
+            </ul>
+
+            <!-- LEARNING ROADMAP -->
+            <h3>Learning Roadmap</h3>
+            <ul>
+                {% for s in r.result.get("roadmap", []) %}
+
+                    <li>
+                        {% if s is mapping %}
+
+                            <strong>{{ s.get("skill", "Learning Topic") }}</strong>
+
+                            <ul>
+                                {% for step in s.get("steps", []) %}
+                                    <li>{{ step }}</li>
+                                {% endfor %}
+                            </ul>
+
+                        {% else %}
+
+                            {{ s }}
+
+                        {% endif %}
+                    </li>
+
+                {% else %}
+                    <li>No roadmap available</li>
+                {% endfor %}
+            </ul>
+
+            <!-- INTERVIEW QUESTIONS -->
+            <h3>Interview Preparation Questions</h3>
+            <ul>
+                {% for s in r.result.get("interview_questions", []) %}
+                    <li>{{ s }}</li>
+                {% else %}
+                    <li>No questions available</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-history">
+
+            <h3>No Analysis History Found</h3>
+
+            <p>You haven't analyzed any resumes yet.</p>
+
+            <a href="/dashboard" class="btn">
+                Go to Dashboard
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
