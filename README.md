@@ -63,8 +63,8 @@ Ai Resume Analyzer/
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/kp13062003-eng/Airline-Management-System.git
-cd Airline-Management-System
+git clone https://github.com/kp13062003-eng/AI-Resume-Analyzer.git
+cd AI-Resume-Analyzer
 ```
 
 
