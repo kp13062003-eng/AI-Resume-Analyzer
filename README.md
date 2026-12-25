@@ -21,15 +21,15 @@ The application helps users identify relevant skills, missing skills, learning r
 - Logout Functionality
 
 ## Technologies Used
-Python
-Flask
-HTML
-CSS
-JavaScript
-MySQL
-PyMySQL
-Google Gemini API
-VS Code, Git, GitHub
+- Python
+- Flask
+- HTML
+- CSS
+- JavaScript
+- MySQL
+- PyMySQL
+- Google Gemini API
+- VS Code, Git, GitHub
 
 ## Project Structure
 
